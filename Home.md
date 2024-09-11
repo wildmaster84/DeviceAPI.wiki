@@ -115,3 +115,7 @@ App calculatorApp = api.createApp(
     CalculatorClass::CalculatorApp // Using method reference
 );
 ```
+or
+```java
+App calculatorApp = new CalculatorApp(this);
+```
