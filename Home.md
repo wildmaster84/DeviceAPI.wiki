@@ -6,6 +6,20 @@ This API allows you to create devices such as phones, computers, and other custo
 * Custom operating systems to manage and run apps.
 * App configuration management to store and retrieve app-specific data.
 
+# Setup
+pom.xml
+```xml
+<dependencies>
+    <dependency>
+	<groupId>me.wild</groupId>
+	<artifactId>DeviceAPI</artifactId>
+	<version>0.0.1</version>
+	<scope>system</scope> 
+	<systemPath>path/to/DeviceAPI.jar</systemPath>
+    </dependency>
+</dependencies>
+```
+
 # Usage
 ```java
 DeviceAPI api = DeviceMain.getApi();
