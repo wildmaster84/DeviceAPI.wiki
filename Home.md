@@ -28,7 +28,7 @@ DeviceAPI api = DeviceMain.getApi();
 OperatingSystem os = api.createOS("MyOS");
 
 // Create a simple calculator app
-App calculator = api.createApp("Calculator", "1.0", new itemStack(Material.CLOCK), plugin, player -> {
+App calculator = api.createApp("Calculator", "1.0", new itemStack(Material.CLOCK), player -> {
     player.sendMessage("Calculator app launched!");
 });
 
@@ -67,9 +67,9 @@ configManager.remove("launchCount");
 public class CalculatorApp implements App {
 	private final AppConfigManager configManager;
 	
-	public CalculatorApp(Plugin plugin) {
+	public CalculatorApp() {
         // Each app can have its own config manager
-        this.configManager = new AppConfigManager(plugin, getAppName());
+        this.configManager = new AppConfigManager(getAppName());
     }
 	
     @Override
@@ -111,11 +111,10 @@ App calculatorApp = api.createApp(
     "Calculator", 
     "2.0.1", 
     Material.CLOCK, 
-    plugin, 
     CalculatorClass::CalculatorApp // Using method reference
 );
 ```
 or
 ```java
-App calculatorApp = new CalculatorApp(this);
+App calculatorApp = new CalculatorApp();
 ```
