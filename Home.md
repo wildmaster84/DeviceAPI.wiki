@@ -28,7 +28,7 @@ DeviceAPI api = DeviceMain.getApi();
 OperatingSystem os = api.createOS("MyOS");
 
 // Create a simple calculator app
-App calculator = api.createApp("Calculator", "1.0", new itemStack(Material.CLOCK), player -> {
+App calculator = api.createApp("Calculator", 0, "1.0", new itemStack(Material.CLOCK), player -> {
     player.sendMessage("Calculator app launched!");
 });
 
@@ -43,14 +43,15 @@ Device phone = api.createDevice("Phone", os, ScreenSize.PHONE, new ItemStack(Mat
 phone.open(player);
 ```
 
-# AppConfigManager
-Apps have a built-in config for storing data.
+# AppConfigManager | DeviceConfigManager
+Apps and Devices have a built-in config for storing data.
 
 App names are sanitized to prevent illegal characters in the config filenames. For example, an app name like "My/Invalid:App*Name" would be sanitized to "My_Invalid_App_Name".
 
 ```java
-// Access the app's configuration manager
+// Access the app(s)/device(s) configuration manager
 AppConfigManager configManager = myApp.getConfigManager();
+DeviceConfigManager configManager = myDevice.getConfigManager();
 
 // Set configuration values
 configManager.set("launchCount", 1);
@@ -78,6 +79,11 @@ public class CalculatorApp implements App {
     }
 
     @Override
+    public String getAppSlot() {
+        return 0; // Sets the app slot in the GUI
+    }
+
+    @Override
     public String getVersion() {
         return "1.0.0"; // Example version
     }
@@ -98,9 +104,16 @@ public class CalculatorApp implements App {
         // You would define a function to call that constructs the app GUI
     }
     
+    // Optional
     @Override
     public AppConfigManager getConfigManager() {
         return configManager; // Return the config manager for this app
+    }
+
+    //Optional
+    @Override
+    public DeviceConfigManager getConfigManager() {
+        return configManager; // Return the config manager for this device
     }
 }
 ```
@@ -108,7 +121,8 @@ public class CalculatorApp implements App {
 This example uses the CalculatorApp class and not "player -> {}"
 ```java
 App calculatorApp = api.createApp(
-    "Calculator", 
+    "Calculator",
+    0,
     "2.0.1", 
     Material.CLOCK, 
     CalculatorClass::CalculatorApp // Using method reference
